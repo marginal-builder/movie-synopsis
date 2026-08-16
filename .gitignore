@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+
+# Local data: 500MB+ PGlite store and the (large, separately-licensed) source corpus.
+# golden_dataset.json is committed for the evaluation harness.
+/data/*
+!/data/golden_dataset.json
+
+# Node
+node_modules/
+frontend/dist/
+
+# OS
+.DS_Store

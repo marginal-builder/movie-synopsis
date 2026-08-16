@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+  --background: #0a0a0b;
+  --foreground: #ece9e1;
+  --card: #131315;
+  --card-foreground: #ece9e1;
+  --popover: #131315;
+  --popover-foreground: #ece9e1;
+  --primary: #e8b64c;
+  --primary-foreground: #0a0a0b;
+  --secondary: #1d1d21;
+  --secondary-foreground: #c9c5ba;
+  --muted: #19191c;
+  --muted-foreground: #8b887e;
+  --accent: #2a2416;
+  --accent-foreground: #f2d38a;
+  --destructive: #7f2d2d;
+  --destructive-foreground: #f3e5e5;
+  --border: #26262a;
+  --input: #26262a;
+  --ring: #e8b64c;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 182, 76, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(232, 182, 76, 0.04), transparent);
+    background-attachment: fixed;
+  }
+}
+
+/* slim scrollbars for the editorial feel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #26262a transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #26262a;
+  border-radius: 8px;
+}

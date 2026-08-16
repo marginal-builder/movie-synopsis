@@ -1,0 +1,89 @@
+[project]
+name = "movie-synopsis"
+version = "0.1.0"
+description = "Search 5,000 film synopses by scene, genre, or feeling: hybrid retrieval, LLM-grounded answers, and golden-set evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = [
+    "rag",
+    "retrieval",
+    "vector-search",
+    "full-text-search",
+    "pgvector",
+    "pglite",
+    "llm",
+    "embeddings",
+    "fastapi",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "numpy==2.2.6",
+    "openai==2.44.0",
+    "pillow>=12.3.0",
+    "psycopg[binary]>=3.2.0",
+    "python-dotenv==1.1.0",
+    "sentence-transformers>=5.7.0",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.3",
+]
+
+[project.urls]
+Documentation = "https://github.com/marginal-builder/movie-synopsis#readme"
+Repository = "https://github.com/marginal-builder/movie-synopsis"
+Issues = "https://github.com/marginal-builder/movie-synopsis/issues"
+
+[project.scripts]
+movie-synopsis = "movie_synopsis.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/movie_synopsis"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S", "BLE", "PYI", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Best-effort resource teardown is intentionally exception-swallowing.
+"src/movie_synopsis/db.py" = ["BLE001", "S110"]
+# Cross-encoder model load falls back to CPU on any failure.
+"src/movie_synopsis/rerankers.py" = ["BLE001"]
+# assert is the test idiom.
+"tests/*" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "golden: requires the full movies corpus and golden set in data/ (auto-skipped when absent)",
+]

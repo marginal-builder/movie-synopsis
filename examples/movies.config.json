@@ -1,0 +1,24 @@
+{
+  "name": "movies",
+  "loader": {
+    "type": "json",
+    "source": "data/movies.json",
+    "records_key": "movies"
+  },
+  "fields": {
+    "id": "id",
+    "title": "title",
+    "content": "description",
+    "metadata": ["id"]
+  },
+  "chunker": {
+    "type": "semantic",
+    "max_chunk_size": 4,
+    "overlap": 0
+  },
+  "embedder": {
+    "type": "sentence-transformer",
+    "model": "all-MiniLM-L6-v2"
+  },
+  "language": "english"
+}
