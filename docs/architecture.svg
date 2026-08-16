@@ -18,26 +18,26 @@
 
   <!-- Python side -->
   <rect x="20" y="20" width="430" height="320" class="box" />
-  <text x="40" y="44" class="title">Python &middot; movie_synopsis package</text>
+  <text x="40" y="44" class="title">Python · movie_synopsis package</text>
 
   <rect x="40" y="58" width="390" height="52" class="group" />
   <text x="56" y="78" class="mono">cli.py</text>
-  <text x="56" y="96" class="label">ingest &middot; search &middot; ask &middot; eval &middot; serve</text>
+  <text x="56" y="96" class="label">ingest · search · ask · eval · serve</text>
 
   <rect x="40" y="120" width="390" height="52" class="group" />
-  <text x="56" y="140" class="mono">api.py &middot; FastAPI</text>
-  <text x="56" y="158" class="label">/api/search &middot; /api/ask &middot; /api/eval/* &middot; static frontend</text>
+  <text x="56" y="140" class="mono">api.py · FastAPI</text>
+  <text x="56" y="158" class="label">/api/search · /api/ask · /api/eval/* · static frontend</text>
 
   <rect x="40" y="182" width="390" height="118" class="group" />
-  <text x="56" y="202" class="title">CorpusStore &middot; search facade</text>
-  <text x="56" y="222" class="mono">VectorRetriever     pgvector &middot; cosine</text>
-  <text x="56" y="240" class="mono">FtsRetriever        tsvector &middot; AND / OR</text>
+  <text x="56" y="202" class="title">CorpusStore · search facade</text>
+  <text x="56" y="222" class="mono">VectorRetriever     pgvector · cosine</text>
+  <text x="56" y="240" class="mono">FtsRetriever        tsvector · AND / OR</text>
   <text x="56" y="258" class="mono">HybridRetriever     weighted RRF fusion</text>
   <text x="56" y="276" class="mono">rerankers           LLM individual / batch, cross-encoder</text>
-  <text x="56" y="294" class="label">evaluator.py &middot; generation.py &middot; llm.py</text>
+  <text x="56" y="294" class="label">evaluator.py · generation.py · llm.py</text>
 
   <rect x="40" y="310" width="390" height="20" class="group" />
-  <text x="56" y="324" class="mono">db.py &middot; one shared psycopg connection</text>
+  <text x="56" y="324" class="mono">db.py · one shared psycopg connection</text>
 
   <!-- Arrow -->
   <line x1="450" y1="250" x2="545" y2="250" class="arrow"/>
@@ -51,12 +51,12 @@
   <rect x="575" y="58" width="145" height="130" class="group" />
   <text x="591" y="78" class="mono">PGLiteSocketServer</text>
   <text x="591" y="104" class="mono">PGlite</text>
-  <text x="591" y="122" class="label">Postgres 18 &middot; WASM</text>
+  <text x="591" y="122" class="label">Postgres 18 · WASM</text>
   <text x="591" y="140" class="label">+ pgvector extension</text>
 
   <rect x="575" y="202" width="145" height="56" class="group" />
   <text x="591" y="222" class="mono">data/db</text>
   <text x="591" y="240" class="label">persisted on disk</text>
 
-  <text x="575" y="310" class="gold">Node &ge; 20 required</text>
+  <text x="575" y="310" class="gold">Node >= 20 required</text>
 </svg>
